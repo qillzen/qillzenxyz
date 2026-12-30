@@ -1,0 +1,15 @@
+name: Build QILZEN IPA
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QILZEN-Key-unsigned
+          path: QILZEN-Key-unsigned.ipa
+          if-no-files-found: error
